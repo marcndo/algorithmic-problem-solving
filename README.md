@@ -1,90 +1,142 @@
-# Algorithmic-problem-solving — Algorithms, Derived and Proven from First Principles
+# Algorithmic Problem Solving
 
-**Author:** Marcel Ambo Ndowah - Mathematics graduate | Software Engineer, 
-building toward Machine Learning.
-[GitHub](https://github.com/marcndo) · [LinkedIn](https://linkedin.com/in/marcelndowah/)
+**Mathematical Foundations · Algorithm Design · Correctness · Computational Efficiency**
 
-## What this is
+A technical repository exploring the mathematical foundations of computation, the design and analysis of algorithms, and their implementation as reliable software.
 
-This is not a solutions dump. Every algorithm here is built the same way a 
-mathematical proof is built: trace a concrete instance by hand, discover the 
-invariant it relies on, design the algorithm around that invariant, prove 
-correctness formally (initialization / maintenance / termination), then 
-implement and test it.
+The central objective is to develop algorithms from first principles by identifying mathematical structure, deriving computational strategies, establishing correctness, analyzing resource requirements, and validating implementations.
 
-The goal isn't to memorize 150 problems - it's to internalize a small set of 
-transferable design tools (loop invariants, exchange arguments, optimal 
-substructure, recurrence relations) deeply enough to derive solutions to 
-problems I haven't seen before, the same way a well-understood proof 
-technique lets you approach any new proposition.
+## Featured Engineering Case Studies
 
-## Background
+Selected investigations connecting mathematical reasoning with algorithm design and software implementation.
 
-I hold a mathematics degree and am currently seeking software engineering 
-opportunities, with the goal of transitioning into machine learning 
-engineering/Research role.
+| Case Study | Technical Focus | Correctness Analysis | Implementation |
+|---|---|---|---|
+| [Container With Most Water](case_studies/container_with_most_water/) | Two pointers, inequalities, candidate elimination | [Proof](case_studies/container_with_most_water/proof.md) | [Python](case_studies/container_with_most_water/solution.py) |
+| [Contains Duplicate](case_studies/contains_duplicate/) | Duplicate detection and computational efficiency | [Proof](case_studies/contains_duplicate/proof.md) | [Python](case_studies/contains_duplicate/solution.py) |
+| [Insertion Sort](case_studies/insertion_sort/) | Incremental ordering and loop invariants | [Proof](case_studies/insertion_sort/proof.md) | [Python](case_studies/insertion_sort/solution.py) |
+| [Selection Sort](case_studies/selection_sort/) | Minimum selection and ordering invariants | [Proof](case_studies/selection_sort/proof.md) | [Python](case_studies/selection_sort/solution.py) |
+| [Bubble Sort](case_studies/bubble_sort/) | Adjacent comparisons and iterative ordering | [Proof](case_studies/bubble_sort/proof.md) | [Python](case_studies/bubble_sort/solution.py) |
 
-Being a mathematics graduate - familiar with proofs, pattern recognition, 
-rigorous work, and analytical thinking - did not naturally translate into 
-elite-level algorithm design skill. That gap is exactly what this repo 
-exists to close: going from mathematical theory to elite-level problem-
-solving skill, by designing algorithms from first principles using 
-mathematical tools and proving them correct.
+Explore all [engineering case studies](case_studies/).
 
-Being a curious person, I didn't want to go into machine learning without 
-understanding what's happening underneath - I've never enjoyed treating 
-things as a black box. That's exactly why I chose this approach: to build 
-elite-level problem-solving skill through data structures and algorithms, 
-grounded in the mathematics that actually justifies them, rather than 
-memorized templates.
+## Technical Focus
 
-## How it's organized
+### Mathematical Reasoning
 
-- **`algorithm_design_techniques/`** - the core design paradigms (recursion, 
-  divide & conquer, dynamic programming, greedy, backtracking, branch & bound)
-- **`patterns/`** - recurring problem-solving patterns (two pointers, sliding 
-  window, and growing), each with a dedicated `README.md` explaining the 
-  pattern's underlying invariant shape
-- **`data_structures/`** - implementations and problems organized by 
-  structure (arrays, linked lists, stacks/queues, trees, hash tables)
-- **`algorithms/`** - canonical algorithms (search, sort) with full 
-  correctness proofs
-- **`docs/`** - the method itself: `proof_techniques.md`, 
-  `mathematical_foundations/` (math concepts tied directly to the specific 
-  proofs they power - see its own index), `problem_solving_framework.md`, 
-  `learning_philosophy.md`
+- Propositional and predicate logic
+- Sets, functions and mathematical induction
+- Ordering, inequalities and monotonicity
+- Loop invariants and correctness arguments
+- Asymptotic analysis and mathematical bounds
 
-Every solved problem follows the same structure: `README.md` (problem 
-restated plainly + pattern identified), `solution.py`, `test_solution.py`, 
-and — for anchor problems - a `proof.md` with the full invariant proof.
+### Algorithm Design and Analysis
 
-## A few complete examples worth reading first
+- Problem formulation and computational modeling
+- Baseline algorithm derivation
+- Bottleneck identification and optimization
+- Algorithm design techniques and data structure selection
+- Time and space complexity analysis
+- Computational trade-offs
 
-- [`case_studies/insertion_sort/proof.md`](case_studies/insertion_sort/proof.md) - 
-  full loop invariant proof, the cleanest example of the method end-to-end
-- [`case_studies/selection_sort/proof.md`](case_studies/selection_sort/proof.md)
-- [`case_studies/bubble_sort/proof.md`](case_studies/bubble_sort/proof.md)
-- [`mathematical_foundations/`](mathematical_foundations/) - the 
-  math underneath all of the above, built up from first principles
+### Software Engineering
 
-## Progress
+- Python implementation of algorithms and data structures
+- Correctness-oriented software development
+- Boundary conditions and edge-case analysis
+- Automated testing and regression prevention
+- Empirical performance evaluation
 
-Actively in progress — see [`ROADMAP.md`](ROADMAP.md) for the current phase 
-and what's confirmed vs. still pending. I'd rather show honest, in-progress 
-work than a polished-looking dump.
+These areas represent the repository's technical scope and ongoing development.
 
-## Method, in one paragraph
+## Engineering Methodology
 
-For any new problem:
-1. Restate it in plain language, stripping jargon.
-2. Hand-trace one concrete instance with no algorithm assumed, noticing 
-   what work becomes unnecessary to repeat.
-3. Generalize that observation into a loop invariant.
-4. Design the algorithm the invariant implies.
-5. Prove initialization, maintenance, and termination.
-6. Implement and test, including stress-testing against a brute-force 
-   reference where useful.
+Algorithmic investigations follow a systematic approach:
 
-## Contact
+1. **Problem formulation** — Define inputs, outputs, constraints and expected behavior.
+2. **Baseline derivation** — Construct a straightforward solution and analyze its computational cost.
+3. **Structural discovery** — Identify mathematical properties, relationships and opportunities to eliminate redundant computation.
+4. **Algorithm design** — Derive a solution from the underlying mathematical and computational structure.
+5. **Correctness analysis** — Establish why the algorithm satisfies its specification using appropriate mathematical proof techniques.
+6. **Complexity analysis** — Evaluate time and space requirements and relevant trade-offs.
+7. **Implementation** — Translate the algorithm into clear and maintainable Python code.
+8. **Validation** — Evaluate correctness through testing, edge cases and reference implementations where appropriate.
+9. **Performance evaluation** — Compare theoretical expectations with empirical measurements where applicable.
 
-Email: ndowahmarcel@gmail.com
+See the [problem-solving framework](docs/problem_solving_framework.md) for additional details.
+
+## Repository Structure
+
+| Directory | Description |
+|---|---|
+| [case_studies/](case_studies/) | Detailed algorithmic investigations, correctness arguments and implementations. |
+| [algorithms/](algorithms/) | Fundamental algorithms and algorithm design techniques. |
+| [data_structures/](data_structures/) | Implementations and exploration of fundamental data structures. |
+| [mathematical_foundations/](mathematical_foundations/) | Mathematical concepts underlying algorithm design and analysis. |
+| [practice/](practice/) | Algorithmic exercises organized by technique and data structure. |
+| [docs/](docs/) | Problem-solving methodology, proof techniques and complexity analysis. |
+| [tests/](tests/) | Centralized automated testing infrastructure. |
+| [benchmarks/](benchmarks/) | Empirical performance evaluation infrastructure. |
+| [.github/workflows/](.github/workflows/) | Continuous integration infrastructure. |
+
+Additional project files:
+
+- [ROADMAP.md](ROADMAP.md) — Technical development roadmap.
+- [pyproject.toml](pyproject.toml) — Python project configuration.
+- [LICENSE](LICENSE) — MIT License.
+
+## Mathematical Foundations
+
+Mathematical reasoning provides the foundation for understanding algorithmic behavior, establishing correctness and analyzing computational efficiency.
+
+The [mathematical foundations](mathematical_foundations/) section explores:
+
+- Logic and quantification
+- Mathematical proof techniques
+- Induction and strong induction
+- Well-ordering and invariants
+- Sets, functions and bijections
+- The pigeonhole principle
+- Summations and closed-form expressions
+- Asymptotic notation
+
+The emphasis is on connecting mathematical concepts to computational problems rather than studying them in isolation.
+
+## Correctness and Performance
+
+The repository distinguishes between three complementary aspects of algorithmic engineering:
+
+| Aspect | Objective |
+|---|---|
+| Mathematical correctness | Establish why an algorithm produces the required result. |
+| Computational complexity | Analyze how resource requirements grow with input size. |
+| Empirical validation | Evaluate implementation behavior through testing and performance measurements. |
+
+Selected case studies contain mathematical correctness arguments and Python implementations. Automated testing, benchmarking and continuous integration infrastructure are being developed progressively.
+
+## Development Status
+
+This repository is under active development.
+
+Case studies, mathematical explanations and implementations are progressively refined to improve mathematical rigor, correctness, readability and computational efficiency.
+
+Practice exercises are exploratory work and may not yet meet the same standards as the featured engineering case studies.
+
+See the [technical roadmap](ROADMAP.md) for the broader development direction.
+
+## Author
+
+**Marcel Ambo Ndowah**
+
+Mathematics graduate with a technical focus on algorithmic problem-solving, software engineering and machine learning engineering.
+
+My interests include mathematical reasoning, computational efficiency, reliable software systems and the mathematical foundations of machine learning.
+
+- [GitHub](https://github.com/marcndo)
+- [LinkedIn](https://linkedin.com/in/marcelndowah/)
+- [Engineering Portfolio](https://marcndo.github.io/portfolio/index.html)
+- Email: ndowahmarcel@gmail.com
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE).
