@@ -60,10 +60,10 @@ and — for anchor problems - a `proof.md` with the full invariant proof.
 
 ## A few complete examples worth reading first
 
-- [`algorithms/sort/insertion/proof.md`](algorithms/sort/insertion/proof.md) - 
+- [`case_studies/insertion_sort/proof.md`](case_studies/insertion_sort/proof.md) - 
   full loop invariant proof, the cleanest example of the method end-to-end
-- [`algorithms/sort/selection/proof.md`](algorithms/sort/selection/proof.md)
-- [`algorithms/sort/bubble/proof.md`](algorithms/sort/bubble/proof.md)
+- [`case_studies/selection_sort/proof.md`](case_studies/selection_sort/proof.md)
+- [`case_studies/bubble_sort/proof.md`](case_studies/bubble_sort/proof.md)
 - [`mathematical_foundations/`](mathematical_foundations/) - the 
   math underneath all of the above, built up from first principles
 
