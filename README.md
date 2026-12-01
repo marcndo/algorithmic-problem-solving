@@ -64,7 +64,7 @@ and — for anchor problems - a `proof.md` with the full invariant proof.
   full loop invariant proof, the cleanest example of the method end-to-end
 - [`algorithms/sort/selection/proof.md`](algorithms/sort/selection/proof.md)
 - [`algorithms/sort/bubble/proof.md`](algorithms/sort/bubble/proof.md)
-- [`docs/mathematical_foundations/`](docs/mathematical_foundations/) - the 
+- [`mathematical_foundations/`](mathematical_foundations/) - the 
   math underneath all of the above, built up from first principles
 
 ## Progress

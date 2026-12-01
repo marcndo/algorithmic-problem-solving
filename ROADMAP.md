@@ -3,7 +3,7 @@
 Status: 🔲 not started · 🔄 in progress · ✅ proven (anchor complete)
 
 ## Phase 0 — Foundations (Aug 11 – Aug 24)  🔄 
-- [ ] Core docs (proof_techniques.md, mathematical_foundations.md)
+- [ ] Core documentation and mathematical foundations
 - [ ] Arrays & Hashing
 - [ ] Sorting fundamentals (insertion, selection, bubble)
 - [ ] Two Pointers
