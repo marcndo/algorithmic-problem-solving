@@ -6,15 +6,15 @@ Given an array `height` of length `n`, we need to find two distinct indices `i` 
 
 The area between two indices is:
 
-\[
+$$
 A(i,j) = \min(height[i], height[j]) \times (j-i)
-\]
+$$
 
 Our goal is to find:
 
-\[
+$$
 A^* = \max_{0 \leq i < j < n} A(i,j)
-\]
+$$
 
 We assume `n >= 2`, as specified in the problem constraints.
 
@@ -56,9 +56,9 @@ This means `maximum_water_quantity` contains the maximum area among all previous
 
 During the current iteration, we evaluate a new pair `(i,j)` and calculate:
 
-\[
+$$
 A(i,j) = \min(height[i],height[j]) \times (j-i)
-\]
+$$
 
 We then update:
 
@@ -77,9 +77,9 @@ Therefore, the invariant is maintained.
 
 The nested loops terminate after evaluating every valid pair `(i,j)` satisfying:
 
-\[
+$$
 0 \leq i < j < n
-\]
+$$
 
 By the loop invariant, `maximum_water_quantity` contains the maximum area among all evaluated pairs.
 
@@ -87,9 +87,9 @@ Since every valid pair has been evaluated, this is also the maximum area among a
 
 Therefore:
 
-\[
+$$
 maximum\_water\_quantity = A^*
-\]
+$$
 
 Hence, the brute-force algorithm is correct.
 
@@ -99,9 +99,9 @@ Hence, the brute-force algorithm is correct.
 
 The algorithm evaluates:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 distinct pairs.
 
@@ -187,15 +187,15 @@ Assume both invariants hold at the beginning of an iteration.
 
 Let:
 
-\[
+$$
 l = left,\qquad r = right
-\]
+$$
 
 The current area is:
 
-\[
+$$
 A(l,r) = \min(height[l],height[r]) \times (r-l)
-\]
+$$
 
 We update:
 
@@ -209,9 +209,9 @@ We must also show that moving the shorter pointer preserves Invariant 2.
 
 Suppose:
 
-\[
+$$
 height[l] \leq height[r]
-\]
+$$
 
 The algorithm moves the left pointer inward.
 
@@ -219,51 +219,51 @@ We must show that eliminating index `l` cannot cause the algorithm to lose the g
 
 Consider any other index `k` satisfying:
 
-\[
+$$
 l < k < r
-\]
+$$
 
 The area formed by indices `l` and `k` is:
 
-\[
+$$
 A(l,k) = \min(height[l],height[k]) \times (k-l)
-\]
+$$
 
 Since:
 
-\[
+$$
 \min(height[l],height[k]) \leq height[l]
-\]
+$$
 
 and:
 
-\[
+$$
 k-l < r-l
-\]
+$$
 
 we obtain:
 
-\[
+$$
 A(l,k) \leq height[l](k-l)
-\]
+$$
 
 and therefore:
 
-\[
+$$
 A(l,k) < height[l](r-l)
-\]
+$$
 
-Because `height[l] <= height[r]`:
+Beca$use `height[l] <= height[r]`:
 
-\[
+$$
 A(l,r) = height[l](r-l)
-\]
+$$
 
 Thus:
 
-\[
+$$
 A(l,k) \leq A(l,r)
-\]
+$$
 
 Therefore, no pair formed by keeping the left pointer fixed and moving the right pointer inward can produce an area greater than the area already evaluated.
 
@@ -279,59 +279,58 @@ Therefore, Invariant 2 is maintained.
 
 Suppose:
 
-\[
+$$
 height[r] < height[l]
-\]
+$$
 
 The algorithm moves the right pointer inward.
 
 Consider any index `k` satisfying:
 
-\[
+$$
 l < k < r
-\]
+$$
 
 The area formed by indices `k` and `r` is:
 
-\[
+$$
 A(k,r) = \min(height[k],height[r]) \times (r-k)
-\]
+$$
 
 Since:
 
-\[
+$$
 \min(height[k],height[r]) \leq height[r]
-\]
-
+$$
 and:
 
-\[
+$$
 r-k < r-l
-\]
+$$
 
 we obtain:
 
-\[
+$$
 A(k,r) \leq height[r](r-k)
-\]
+$$
 
 and therefore:
 
-\[
+$$
 A(k,r) < height[r](r-l)
-\]
+$$
 
 Because `height[r] < height[l]`:
 
-\[
+$$
 A(l,r) = height[r](r-l)
-\]
+$$
 
 Thus:
 
-\[
+$$
 A(k,r) \leq A(l,r)
-\]
+$$
 
 Therefore, no pair formed by keeping the right pointer fixed and moving the left pointer inward can produce an area greater than the area already evaluated.
 
@@ -364,9 +363,9 @@ The second condition is impossible because the interval contains fewer than two 
 
 Therefore:
 
-\[
+$$
 maximum\_water\_quantity = A^*
-\]
+$$
 
 Hence, the two-pointer algorithm returns the maximum possible water quantity.
 

@@ -1,8 +1,8 @@
 # Insertion sort
 
 ## How it works
-We would use a 1-indexed based array for this analysis. 
-Insertion sort works by considering the array as two separate regions. The left region is considered sorted while the right region is unsorted. Initially, the left region is simply the first element in the array which is trivially sorted as the only element. We repeatedly pick an element from the right region and insert it in the correct position in the left region until the entire array is sorted.
+
+We would use a 1-indexed based array for this analysis. Insertion sort works by considering the array as two separate regions. The left region is considered sorted while the right region is unsorted. Initially, the left region is simply the first element in the array which is trivially sorted as the only element. We repeatedly pick an element from the right region and insert it in the correct position in the left region until the entire array is sorted.
 
 ## Why it works
 
@@ -11,111 +11,125 @@ Insertion sort works by considering the array as two separate regions. The left 
 ## Time and Space complexity
 
 ### Space complexity
-Since the operation is simply a reordering which is done in-place, no extra space is used. Thus the space complexity is O(1)
+
+Since the operation is simply a reordering which is done in-place, no extra space is used. Thus the space complexity is $O(1)$.
 
 ### Time complexity
-For each key we pick at j, we would perform j - 1 comparisons and shiftings in the worse case scenario. For the last element, j = n we would peform n-1 comparisms given 
-n        
-∑​(j−1) = n(n-1)/2 = O(n^2) time complexity.
-j=1        
 
-* Best case O(n)
-When the array is already sorted reach key requires exactly one comparism and 0 shifting.
+For each key we pick at $j$, we would perform $j-1$ comparisons and shiftings in the worse case scenario. For the last element, $j=n$ we would perform $n-1$ comparisons, giving
 
-* Average case O(n^2)
-Same order as the worse case about half the comparism.
+$$
+\sum_{j=1}^{n}(j-1)=\frac{n(n-1)}{2}=O(n^2)
+$$
 
-Let's us assume that it take c<sub>i</sub> to executes the ith line. where i is a constant.
-Let t<sub>i</sub> denote the number of time the while loop test is executed.
-<table>
-  <tr>
-    <th>Pseudocode</th>
-    <th>Cost</th>
-    <th>Time</th>
-  </tr>
-  <tr>
-    <td><code>Insertion_Sort(arr)</code></td>
-    <td>—</td>
-    <td>—</td>
-  </tr>
-  <tr>
-    <td><code>for i in range(1, len(arr)):</code></td>
-    <td><i>c</i><sub>1</sub></td>
-    <td><i>n</i> − 1</td>
-  </tr>
-  <tr>
-    <td><code>j = i - 1</code></td>
-    <td><i>c</i><sub>2</sub></td>
-    <td><i>n</i> − 1</td>
-  </tr>
-  <tr>
-    <td><code>key_val = arr[i]</code></td>
-    <td><i>c</i><sub>3</sub></td>
-    <td><span>&sum;<sub>i=2</sub><sup>n</sup> t<sub>i</sub></span></td>
-  </tr>
-  <tr>
-    <td><code>while j ≥ 0 and key_val &lt; arr[j]:</code></td>
-    <td><i>c</i><sub>4</sub></td>
-    <td><span>&sum;<sub>i=2</sub><sup>n</sup> t<sub>i</sub></span></td>
-  </tr>
-  <tr>
-    <td><code>arr[j+1] = arr[j]</code></td>
-    <td><i>c</i><sub>5</sub></td>
-    <td><span>&sum;<sub>i=2</sub><sup>n</sup>(t<sub>i</sub>−1)</span></td>
-  </tr>
-  <tr>
-    <td><code>j = j - 1</code></td>
-    <td><i>c</i><sub>6</sub></td>
-    <td><span>&sum;<sub>i=2</sub><sup>n</sup>(t<sub>i</sub>−1)</span></td>
-  </tr>
-  <tr>
-    <td><code>arr[j+1] = key_val</code></td>
-    <td><i>c</i><sub>7</sub></td>
-    <td><i>n</i> − 1</td>
-  </tr>
-</table>
+time complexity.
 
-To compute T(n) the total running time for the algorithm, We sum the products of the cost and time columns.
-T(n) = c<sub>1</sub>(n − 1) + c<sub>2</sub>(n − 1) + c<sub>3</sub>(n − 1) + c<sub>4</sub>&sum;<sub>i=2</sub><sup>n</sup>t<sub>i</sub> + c<sub>5</sub>&sum;<sub>i=2</sub><sup>n</sup>(t<sub>i</sub>−1) + c<sub>6</sub>&sum;<sub>i=2</sub><sup>n</sup>(t<sub>i</sub>−1) + c<sub>7</sub>(n − 1)
+- Best case $O(n)$: When the array is already sorted, each key requires exactly one comparison and zero shifting.
+- Average case $O(n^2)$: Same order as the worse case, about half the comparisons.
 
-#### Best case analysis.
-This occurs when the array is already sorted, thus no shifting of elements takes place. This means that c<sub>5</sub>=c<sub>6</sub>=0.
-We now have that,
+Let us assume that it takes $c_i$ to execute the $i$-th line, where $c_i$ is a constant. Let $t_i$ denote the number of times the while loop test is executed.
 
-T(n) = (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub> + c<sub>7</sub>)n
-− (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub> + c<sub>7</sub>)
+| Pseudocode | Cost | Time |
+|---|---|---|
+| `Insertion_Sort(arr)` | — | — |
+| `for i in range(1, len(arr)):` | $c_1$ | $n-1$ |
+| `j = i - 1` | $c_2$ | $n-1$ |
+| `key_val = arr[i]` | $c_3$ | $\sum_{i=2}^{n}t_i$ |
+| `while j >= 0 and key_val < arr[j]:` | $c_4$ | $\sum_{i=2}^{n}t_i$ |
+| `arr[j+1] = arr[j]` | $c_5$ | $\sum_{i=2}^{n}(t_i-1)$ |
+| `j = j - 1` | $c_6$ | $\sum_{i=2}^{n}(t_i-1)$ |
+| `arr[j+1] = key_val` | $c_7$ | $n-1$ |
 
-In this case T(n) is a linear function of the form an - b. With time complexity of o(n). Where 
-a = (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub> + c<sub>7</sub>).
-b =  (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub> + c<sub>7</sub>).
+To compute $T(n)$, the total running time for the algorithm, we sum the products of the cost and time columns.
+
+$$
+\begin{aligned}
+T(n)={}&c_1(n-1)+c_2(n-1)+c_3(n-1)\\
+&+c_4\sum_{i=2}^{n}t_i\\
+&+c_5\sum_{i=2}^{n}(t_i-1)\\
+&+c_6\sum_{i=2}^{n}(t_i-1)\\
+&+c_7(n-1)
+\end{aligned}
+$$
+
+#### Best case analysis
+
+This occurs when the array is already sorted, thus no shifting of elements takes place. This means that $c_5=c_6=0$. We now have that,
+
+$$
+\begin{aligned}
+T(n)={}&(c_1+c_2+c_3+c_4+c_7)n\\
+&-(c_1+c_2+c_3+c_4+c_7)
+\end{aligned}
+$$
+
+In this case, $T(n)$ is a linear function of the form
+
+$$
+T(n)=an-b
+$$
+
+with time complexity of $o(n)$, where
+
+$$
+a=c_1+c_2+c_3+c_4+c_7
+$$
+
+and
+
+$$
+b=c_1+c_2+c_3+c_4+c_7
+$$
 
 #### Worse case analysis
 
-From descrete mathematics we know that 
-&sum;<sub>i=2</sub><sup>n</sup> t<sub>i</sub> =
-<span style="white-space: nowrap;">
-<nobr><sup>n(n + 1)</sup>&frasl;<sub>2</sub></nobr>
-</span> − 1
+From discrete mathematics we know that
 
-&sum;<sub>i=2</sub><sup>n</sup> (t<sub>i</sub> − 1) =
-<span style="white-space: nowrap;">
-<nobr><sup>n(n − 1)</sup>&frasl;<sub>2</sub></nobr>
-</span>
+$$
+\sum_{i=2}^{n}t_i=\frac{n(n+1)}{2}-1
+$$
 
-T(n) = c<sub>1</sub>(n − 1) + c<sub>2</sub>(n − 1) + c<sub>3</sub>(n − 1) + c<sub>4</sub>(n(n + 1)/2 − 1) + c<sub>5</sub>(n(n − 1)/2) + c<sub>6</sub>(n(n − 1)/2) + c<sub>7</sub>(n − 1) =
-((c<sub>4</sub> + c<sub>5</sub> + c<sub>6</sub>)/2)n²
-+
-(c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub>/2 − c<sub>5</sub>/2 − c<sub>6</sub>/2 + c<sub>7</sub>)n
-− (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub> + c<sub>7</sub>).
+$$
+\sum_{i=2}^{n}(t_i-1)=\frac{n(n-1)}{2}
+$$
 
-Therefore, 
+$$
+\begin{aligned}
+T(n)={}&c_1(n-1)+c_2(n-1)+c_3(n-1)\\
+&+c_4\left(\frac{n(n+1)}{2}-1\right)\\
+&+c_5\left(\frac{n(n-1)}{2}\right)\\
+&+c_6\left(\frac{n(n-1)}{2}\right)\\
+&+c_7(n-1)
+\end{aligned}
+$$
 
-T(n) = an<sup>2</sup> + bn - c, which is a quadratic function with time complexity O(n^2), where 
-a =  c<sub>1</sub>(n − 1) + c<sub>2</sub>(n − 1) + c<sub>3</sub>(n − 1) + c<sub>4</sub>(n(n + 1)/2 − 1) + c<sub>5</sub>(n(n − 1)/2) + c<sub>6</sub>(n(n − 1)/2) + c<sub>7</sub>(n − 1) =
-((c<sub>4</sub> + c<sub>5</sub> + c<sub>6</sub>)/2).
-b = (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub>/2 − c<sub>5</sub>/2 − c<sub>6</sub>/2 + c<sub>7</sub>).
-c = (c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> + c<sub>4</sub> + c<sub>7</sub>).
+Expanding and collecting like terms,
 
+$$
+\begin{aligned}
+T(n)={}&\left(\frac{c_4+c_5+c_6}{2}\right)n^2\\
+&+\left(c_1+c_2+c_3+\frac{c_4}{2}
+-\frac{c_5}{2}-\frac{c_6}{2}+c_7\right)n\\
+&-(c_1+c_2+c_3+c_4+c_7)
+\end{aligned}
+$$
 
+Therefore,
 
+$$
+T(n)=an^2+bn-c
+$$
 
+which is a quadratic function with time complexity $O(n^2)$, where
+
+$$
+a=\frac{c_4+c_5+c_6}{2}
+$$
+
+$$
+b=c_1+c_2+c_3+\frac{c_4}{2}-\frac{c_5}{2}-\frac{c_6}{2}+c_7
+$$
+
+$$
+c=c_1+c_2+c_3+c_4+c_7
+$$
